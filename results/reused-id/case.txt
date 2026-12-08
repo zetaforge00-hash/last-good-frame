@@ -1,0 +1,6 @@
+20 arrive 44 1 25 A
+25 gate 44
+26 restart
+27 arrive 45 1 31 B
+29 deliver 44
+31 gate 45

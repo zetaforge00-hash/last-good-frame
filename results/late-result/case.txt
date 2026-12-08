@@ -1,0 +1,5 @@
+0 arrive 41 7 4 A
+4 gate 41
+5 arrive 42 2 8 B
+6 deliver 41
+8 gate 42

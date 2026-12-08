@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Carton 45 passed on carton 44’s inspection</title>
+<style>body{max-width:58rem;margin:3rem auto;padding:0 1.2rem;font:18px/1.5 system-ui;color:#19312e}
+h1{font:clamp(2.1rem,5vw,3.2rem)/1.14 Georgia,serif}small{color:#45645b}table{border-collapse:collapse;width:100%}
+th,td{padding:.6rem;text-align:left;border-bottom:1px solid #ccd8ce}th{background:#eaf2ec}
+td:first-child,code{font:15px/1.5 monospace}a{color:#006957}section{overflow:auto}</style>
+<small>Last Good Frame · posix-reference</small><h1>Carton 45 passed on carton 44’s inspection</h1>
+<p>At tick 31, the <strong>id</strong> policy released a carton marked B.
+The recorded pass belongs to acquisition 1 on carton 44. The source carton had already reached its gate when its inspection arrived. The evidence came from session 1. Carton 45 arrived in session 2.</p>
+<p>Both controllers below ran the same 6 events. The original recording contained 19 events.
+Removing any one additional event either invalidates the scenario or loses this specific failure.</p>
+<section><table><thead><tr><th>Replay command</th><th>id controller</th><th>Capture-pair controller</th></tr></thead>
+<tbody><tr><td>20 arrive 44 1 25 A</td><td>—</td><td>—</td></tr><tr><td>25 gate 44</td><td>Divert</td><td>Divert</td></tr><tr><td>26 restart</td><td>—</td><td>—</td></tr><tr><td>27 arrive 45 1 31 B</td><td>—</td><td>—</td></tr><tr><td>29 deliver 44</td><td>—</td><td>—</td></tr><tr><td>31 gate 45</td><td>Release using carton 44</td><td>Divert</td></tr></tbody></table></section>
+<p><a href="case.txt">Replay input</a> · <a href="decisions.csv">Recorded decisions and process IDs</a></p>
+<p><code>./replay id &lt; case.txt</code><br><code>./replay pair &lt; case.txt</code></p>
+<small>3 candidate replays executed during reduction. Event times are simulation ticks.</small></html>

@@ -1,0 +1,19 @@
+0 arrive 41 7 4 A
+4 gate 41
+5 arrive 42 2 8 B
+6 deliver 41
+8 gate 42
+9 deliver 42
+10 arrive 43 3 14 A
+12 deliver 43
+14 gate 43
+20 arrive 44 1 25 A
+25 gate 44
+26 restart
+27 arrive 45 1 31 B
+29 deliver 44
+31 gate 45
+32 deliver 45
+33 arrive 46 2 37 A
+35 deliver 46
+37 gate 46

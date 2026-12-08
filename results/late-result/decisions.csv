@@ -1,0 +1,11 @@
+backend,policy,tick,event,carton,worker_pid,controller_pid,epoch,seq,source,inspection_pass,released,reason,observed_ns
+posix-reference,latest,0,arrive,41,306,305,1,7,41,1,0,0,3235701526
+posix-reference,latest,4,gate,41,306,305,0,0,0,0,0,0,3235772891
+posix-reference,latest,5,arrive,42,306,305,1,2,42,0,0,0,3235960499
+posix-reference,latest,6,deliver,41,306,305,1,7,41,1,0,0,3236045755
+posix-reference,latest,8,gate,42,306,305,1,7,41,1,1,1,3236138394
+posix-reference,pair,0,arrive,41,313,311,1,7,41,1,0,0,3239812113
+posix-reference,pair,4,gate,41,313,311,0,0,0,0,0,0,3239917215
+posix-reference,pair,5,arrive,42,313,311,1,2,42,0,0,0,3240156715
+posix-reference,pair,6,deliver,41,313,311,1,7,41,1,0,0,3240242153
+posix-reference,pair,8,gate,42,313,311,0,0,0,0,0,0,3240335118
