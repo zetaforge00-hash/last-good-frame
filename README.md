@@ -1,8 +1,36 @@
 # Last Good Frame
 
-A replay bench for conveyor inspection software targeting QNX 8.0. It exposes two different mistakes. Carton 42 is released using an earlier carton's result. After a worker restart, carton 45 is released using a matching inspection number from the wrong session. Expand either incident in the [host replay report](results/index.html) to inspect the sequence.
+A camera correctly passes carton 44. A conveyor controller uses that pass to release carton 45. Last Good Frame replays the inspection worker and controller in separate processes, finds the first wrong release, and removes events until an engineer can see what caused it. The tool targets QNX 8.0. The recorded runs below use Linux.
 
-Open the [five-event stale inspection](results/late-result/index.html) or the [six-event counter reuse after restart](results/reused-id/index.html) to see the smallest cases found by event deletion. Each includes the actual gate decision under both the failing and corrected policies, a plain-text replay, and the raw process trace. The [narrated host demonstration](Host%20demo.mp4) shows how gate placement changes the number of good cartons sent to review and ends with a recorded terminal run of the reducer.
+[Watch the 2-minute demo](https://youtu.be/1kklFm5-plI) · [Read the six-line input](results/reused-id/case.txt) · [Inspect the recorded decisions](results/reused-id/decisions.csv)
+
+## Why carton 45 got through
+
+| Tick | Observed event |
+| ---: | --- |
+| 20 | Carton 44 passes inspection in worker session 1, inspection number 1. |
+| 25 | Carton 44 reaches its gate before the result arrives. The controller diverts it. |
+| 26 | The inspection worker restarts. |
+| 27 | Carton 45 fails inspection in session 2. Its inspection number is also 1. |
+| 29 | Carton 44's delayed pass arrives, labeled session 1, number 1. |
+| 31 | The ID-only controller releases carton 45. The controller that checks both session and number diverts it. |
+
+At tick 31, read the `id` row in the [CSV trace](results/reused-id/decisions.csv). The gate's `carton` is 45, its evidence `source` is 44, and `released` is 1. The corresponding `pair` row records `released` as 0. A second [five-event case](results/late-result/case.txt) shows how a late pass can release the wrong carton even without a worker restart. [Five-event trace](results/late-result/decisions.csv)
+
+## What the fix costs
+
+All four controllers saw the same 2,400 simulated cartons across 100 seeded scenarios. A diversion sends a carton for review.
+
+| Controller | Bad cartons released (of 635) | Good cartons diverted (of 1,765) |
+| --- | ---: | ---: |
+| Latest inspection result | 302 | 336 |
+| Inspection number only | 33 | 836 |
+| Session and number, invalidate outstanding evidence on restart | 0 | 1,124 |
+| Session and number, retain evidence for pending cartons across restart | 0 | 1,057 |
+
+On a separate batch, moving the gate from 6 to 12 logical ticks after arrival gave the inspection result more time to reach the controller. Good-carton diversions fell from 1,050 to 196 of 1,821, with zero bad releases among 579 bad cartons at either setting. A physical line would need more travel distance or buffering. These figures describe generated inputs and logical deadlines. [Per-scenario scores](results/scores.csv) · [Gate-window experiment](results/gate-windows.csv)
+
+For the interactive reports, download the repository and open `results/index.html` locally. Expand an incident to inspect its sequence.
 
 ## Reproduce on Linux
 
