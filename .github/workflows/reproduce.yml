@@ -1,0 +1,25 @@
+name: Reproduce Linux host results
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the Linux reference runner
+        run: cc -std=c11 -O2 -Wall -Wextra -Werror replay.c controller.c -o replay
+      - name: Check the reduced cases and 40 additional scenarios
+        run: REPLAY=./replay python3 -B test_isolate.py
+      - name: Reproduce the published benchmark
+        run: |
+          python3 -B bench.py ./replay --out reproduced
+          diff --strip-trailing-cr results/scores.csv reproduced/scores.csv
+          diff --strip-trailing-cr results/gate-windows.csv reproduced/gate-windows.csv
